@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIG Voice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="muted" id="shopName">Demo Salon</div>
+        <div class="big">Today ₹<span id="todayTotal">0</span></div>
+        <div class="muted small">Cash ₹<span id="todayCash">0</span> · Online ₹<span id="todayOnline">0</span></div>
+      </div>
+      <select id="sttLang" title="Speech language">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="te-IN">Telugu</option>
+        <option value="kn-IN">Kannada</option>
+      </select>
+    </header>
+
+    <section class="stage">
+      <button id="mic" aria-label="Speak">🎙</button>
+      <div id="prompt" class="muted">Bolo, main likh deta hoon</div>
+      <div id="live" class="live"></div>
+    </section>
+
+    <section id="card" class="card hidden"></section>
+    <div id="chips" class="chips hidden"></div>
+
+    <form id="typed" class="row">
+      <input id="typedInput" placeholder="Or type it here…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+
+    <section>
+      <h3>Today's records</h3>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <details class="panel">
+      <summary>Simulate &amp; debug</summary>
+      <p class="muted small">Runs the same pipeline without a microphone. Use … or [noise] to mark an inaudible gap.</p>
+      <select id="samples"></select>
+      <div class="row">
+        <textarea id="simInput" rows="2"></textarea>
+        <button id="simRun">Run</button>
+      </div>
+      <label class="small"><input type="checkbox" id="debugOn" checked> Show pipeline output</label>
+      <pre id="debug"></pre>
+      <button id="resetBtn" class="ghost">Clear today's demo records</button>
+    </details>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
